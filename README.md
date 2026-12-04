@@ -7,7 +7,7 @@ System-wide Android adult-content blocker with on-device DNS filtering, SafeSear
 ## New User Guide: How Taeb Works & What to Do
 
 ### How Taeb Protects Your Phone
-1. **On-Device DNS Filter**: Blocks 40,000+ adult domains system-wide and enforces **SafeSearch / Restricted Mode** on Google, Bing, and YouTube.
+1. **On-Device DNS Filter**: Blocks 40,000+ adult domains and 50,000+ ad/tracker domains system-wide (with a **Block App Ads** toggle on the Home screen), and enforces **SafeSearch / Restricted Mode** on Google, Bing, and YouTube.
 2. **Tamper & Uninstall Protection**: Keeps protection active continuously and prevents disabling or removing Taeb without authorization.
 3. **Partner PIN Gate**: Once setup is finished, opening Taeb itself requires your accountability partner's **6-digit PIN** (which unlocks a **10-minute** partner session).
 
@@ -25,7 +25,7 @@ System-wide Android adult-content blocker with on-device DNS filtering, SafeSear
 
 ### Everyday Use & Partner Controls
 - **Open Taeb**: Prompts for the 6-digit Partner PIN. Entering it unlocks a **10-minute partner session**.
-- **During the 10-minute session**: Your partner can pause protection (`Turn off protection`), re-enable it (`Resume protection now`), change the PIN (`Partner: Change PIN`), or tap **Lock Taeb now** when handing the phone back.
+- **During the 10-minute session**: Your partner can pause protection (`Turn off protection`), re-enable it (`Resume protection now`), toggle **Block App Ads**, change the PIN (`Partner: Change PIN`), or tap **Lock Taeb now** when handing the phone back.
 - **Uninstalling (Normal Mode)**: Partner unlocks the 10-minute session → **Settings → Security → Device admin apps → Deactivate Taeb** → uninstall Taeb.
 
 ---
@@ -33,7 +33,7 @@ System-wide Android adult-content blocker with on-device DNS filtering, SafeSear
 ## Build Instructions
 
 1. Open this folder in **Android Studio** (or run Gradle CLI with JDK 17/21).
-2. *(Optional)* Refresh the local domain blocklist:
+2. *(Optional)* Refresh the local adult and ad domain blocklists:
    ```bash
    python3 tools/update_blocklist.py
    ```
