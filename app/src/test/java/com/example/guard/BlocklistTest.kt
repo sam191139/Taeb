@@ -11,6 +11,7 @@ class BlocklistTest {
     @Before
     fun setup() {
         Blocklist.setDomainsForTest(setOf("example-adult.com", "badsite.org"))
+        Blocklist.setAdDomainsForTest(setOf("ads.example.com", "tracker.net"))
     }
 
     @Test
@@ -26,5 +27,15 @@ class BlocklistTest {
         assertFalse(Blocklist.isBlocked("notexample-adult.com"))
         assertFalse(Blocklist.isBlocked("wikipedia.org"))
         assertFalse(Blocklist.isBlocked(""))
+    }
+
+    @Test
+    fun matchesAdDomainsAndSubdomains() {
+        assertTrue(Blocklist.isAdBlocked("ads.example.com"))
+        assertTrue(Blocklist.isAdBlocked("sub.ads.example.com"))
+        assertTrue(Blocklist.isAdBlocked("TRACKER.NET."))
+        assertFalse(Blocklist.isAdBlocked("example.com"))
+        assertFalse(Blocklist.isAdBlocked("wikipedia.org"))
+        assertFalse(Blocklist.isAdBlocked("example-adult.com"))
     }
 }

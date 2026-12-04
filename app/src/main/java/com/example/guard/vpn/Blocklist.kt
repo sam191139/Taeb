@@ -29,6 +29,9 @@ object Blocklist {
     @Volatile
     private var domains: Set<String> = CRITICAL_BYPASS_DOMAINS
 
+    @Volatile
+    private var adDomains: Set<String> = emptySet()
+
     fun loadAsync(context: Context) {
         val appCtx = context.applicationContext
         CoroutineScope(Dispatchers.IO).launch {
@@ -39,21 +42,29 @@ object Blocklist {
     fun loadSync(context: Context) {
         val loaded = HashSet<String>(65_536)
         loaded.addAll(CRITICAL_BYPASS_DOMAINS)
+        loadAssetDomains(context, "blocklist.txt", loaded)
+        domains = loaded
+
+        val loadedAds = HashSet<String>(65_536)
+        loadAssetDomains(context, "ad_blocklist.txt", loadedAds)
+        adDomains = loadedAds
+    }
+
+    private fun loadAssetDomains(context: Context, assetName: String, target: MutableSet<String>) {
         try {
-            context.assets.open("blocklist.txt").use { input ->
+            context.assets.open(assetName).use { input ->
                 BufferedReader(InputStreamReader(input)).useLines { lines ->
                     lines.forEach { raw ->
                         val line = raw.trim().lowercase(Locale.US)
                         if (line.isNotEmpty() && !line.startsWith("#")) {
-                            loaded.add(line.trimEnd('.'))
+                            target.add(line.trimEnd('.'))
                         }
                     }
                 }
             }
         } catch (_: Exception) {
-            // Fallback to critical list if asset missing
+            // Fallback if asset missing
         }
-        domains = loaded
     }
 
     /** Exposed for unit tests. */
@@ -64,11 +75,21 @@ object Blocklist {
         domains = normalized
     }
 
-    fun isBlocked(rawDomain: String): Boolean {
-        val clean = rawDomain.trim().lowercase(Locale.US).trimEnd('.')
-        if (clean.isEmpty()) return false
+    /** Exposed for unit tests. */
+    internal fun setAdDomainsForTest(testAdDomains: Set<String>) {
+        val normalized = HashSet<String>(testAdDomains.size)
+        testAdDomains.forEach { normalized.add(it.trim().lowercase(Locale.US).trimEnd('.')) }
+        adDomains = normalized
+    }
 
-        val set = domains
+    fun isBlocked(rawDomain: String): Boolean = matchesDomain(domains, rawDomain)
+
+    fun isAdBlocked(rawDomain: String): Boolean = matchesDomain(adDomains, rawDomain)
+
+    private fun matchesDomain(set: Set<String>, rawDomain: String): Boolean {
+        val clean = rawDomain.trim().lowercase(Locale.US).trimEnd('.')
+        if (clean.isEmpty() || set.isEmpty()) return false
+
         if (set.contains(clean)) return true
 
         var dotIdx = clean.indexOf('.')

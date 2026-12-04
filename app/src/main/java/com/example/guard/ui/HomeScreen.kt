@@ -3,6 +3,7 @@ package com.example.guard.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,10 +17,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,6 +51,8 @@ fun HomeScreen(
     val context = LocalContext.current
     val status = remember(refreshTick) { TamperCheck.evaluate(context) }
     val blockedToday = remember(refreshTick) { Prefs.getBlockedToday() }
+    val adsBlockedToday = remember(refreshTick) { Prefs.getAdsBlockedToday() }
+    var adBlockEnabled by remember(refreshTick) { mutableStateOf(Prefs.isAdBlockEnabled) }
     val exitRemMs = remember(refreshTick) { PinManager.getRemainingExitCooldownMs() }
     val isSessionUnlocked = remember(refreshTick) { PinManager.isUnlocked() }
 
@@ -156,6 +163,39 @@ fun HomeScreen(
                 fontWeight = FontWeight.SemiBold,
                 color = Color.White
             )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "Ads blocked today: $adsBlockedToday",
+                fontSize = 14.sp,
+                color = Color(0xFF9CA3AF)
+            )
+            Spacer(Modifier.height(16.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Block App Ads",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = Color.White
+                    )
+                    Text(
+                        text = "Filter ad & tracker domains system-wide",
+                        fontSize = 12.sp,
+                        color = Color(0xFF9CA3AF)
+                    )
+                }
+                Switch(
+                    checked = adBlockEnabled,
+                    onCheckedChange = { enabled ->
+                        adBlockEnabled = enabled
+                        Prefs.isAdBlockEnabled = enabled
+                    }
+                )
+            }
 
             if (status.installedBypassApps.isNotEmpty() && !status.isStrictMode) {
                 Spacer(Modifier.height(16.dp))

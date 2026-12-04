@@ -183,6 +183,13 @@ class DnsVpnService : VpnService() {
             return DnsPacket.buildNxDomainResponse(query)
         }
 
+        // 2. Ad-blocking list (when enabled)
+        if (Prefs.isAdBlockEnabled && Blocklist.isAdBlocked(domain)) {
+            Prefs.incrementBlockedToday()
+            Prefs.incrementAdsBlockedToday()
+            return DnsPacket.buildNxDomainResponse(query)
+        }
+
         // 2. SafeSearch enforcement (with AAAA + HTTPS NODATA fix to prevent IPv6/QUIC leak)
         val safeTarget = safeSearchTargetFor(domain)
         if (safeTarget != null) {

@@ -40,6 +40,10 @@ object Prefs {
         get() = bootPrefs.getBoolean("vpn_running", false)
         set(value) = bootPrefs.edit().putBoolean("vpn_running", value).apply()
 
+    var isAdBlockEnabled: Boolean
+        get() = bootPrefs.getBoolean("ad_block_enabled", true)
+        set(value) = bootPrefs.edit().putBoolean("ad_block_enabled", value).apply()
+
     var tampered: Boolean
         get() = bootPrefs.getBoolean("tampered", false)
         set(value) = bootPrefs.edit().putBoolean("tampered", value).apply()
@@ -103,5 +107,22 @@ object Prefs {
         val today = todayKey()
         val storedDate = bootPrefs.getString("blocked_date", "")
         return if (storedDate == today) bootPrefs.getInt("blocked_today", 0) else 0
+    }
+
+    @Synchronized
+    fun incrementAdsBlockedToday() {
+        val today = todayKey()
+        val storedDate = bootPrefs.getString("ads_blocked_date", "")
+        val count = if (storedDate == today) bootPrefs.getInt("ads_blocked_today", 0) + 1 else 1
+        bootPrefs.edit()
+            .putString("ads_blocked_date", today)
+            .putInt("ads_blocked_today", count)
+            .apply()
+    }
+
+    fun getAdsBlockedToday(): Int {
+        val today = todayKey()
+        val storedDate = bootPrefs.getString("ads_blocked_date", "")
+        return if (storedDate == today) bootPrefs.getInt("ads_blocked_today", 0) else 0
     }
 }
