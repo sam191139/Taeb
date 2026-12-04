@@ -162,11 +162,28 @@ fun SetupWizard(
                         text = "Activate Device Admin so Taeb cannot be casually uninstalled from the home screen.",
                         color = Color(0xFFD1D5DB)
                     )
-                    Spacer(Modifier.height(24.dp))
-                    StatusBadge(granted = adminGranted, label = if (adminGranted) "Device Admin Active" else "Not Activated")
+                    Spacer(Modifier.height(12.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Color(0xFF1F2937))
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text("How to enable:", fontWeight = FontWeight.Bold, color = Color(0xFFFBBF24), fontSize = 14.sp)
+                        Text("1. Tap 'Activate Device Admin' below, then tap 'Activate this device admin app'.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
+                        Text("2. On Xiaomi/Redmi/Poco: wait for the 10-second countdown, check 'I'm aware', and tap OK.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
+                        Text("3. If Android shows 'Restricted setting': tap 'Open App Info' below -> 3-dot menu (⋮) top-right -> 'Allow restricted settings', then retry.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
+                    }
                     Spacer(Modifier.height(16.dp))
+                    StatusBadge(granted = adminGranted, label = if (adminGranted) "Device Admin Active" else "Not Activated")
+                    Spacer(Modifier.height(14.dp))
                     Button(onClick = onRequestAdmin, modifier = Modifier.fillMaxWidth().height(54.dp)) {
-                        Text("Activate Device Admin", fontSize = 16.sp)
+                        Text("1. Activate Device Admin", fontSize = 16.sp)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedButton(onClick = onOpenAppInfo, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                        Text("2. Open App Info (if Restricted)")
                     }
                 }
 
@@ -178,23 +195,30 @@ fun SetupWizard(
                         color = Color(0xFFD1D5DB)
                     )
                     Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = "Android 13+ sideloaded APK note: If the toggle is greyed out ('Restricted setting'), tap 'Open App Info' below -> 3-dot menu (top right) -> 'Allow restricted settings', then return here.",
-                        fontSize = 14.sp,
-                        color = Color(0xFFFBBF24)
-                    )
-                    Spacer(Modifier.height(20.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Color(0xFF1F2937))
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text("Android 13+ (Allow Restricted Settings):", fontWeight = FontWeight.Bold, color = Color(0xFFFBBF24), fontSize = 14.sp)
+                        Text("1. First tap 'Open Accessibility Settings' -> 'Downloaded apps' (or 'Installed apps') -> 'Taeb Protection' and try to turn it on.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
+                        Text("2. If it says 'Restricted setting', come back and tap 'Open App Info' -> 3-dot menu (⋮) top-right -> 'Allow restricted settings'.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
+                        Text("3. Return to Accessibility Settings and turn 'Taeb Protection' ON.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
+                    }
+                    Spacer(Modifier.height(16.dp))
                     StatusBadge(
                         granted = accessibilityGranted,
                         label = if (accessibilityGranted) "Accessibility Enabled" else "Not Enabled"
                     )
-                    Spacer(Modifier.height(16.dp))
-                    OutlinedButton(onClick = onOpenAppInfo, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-                        Text("1. Open App Info (Allow Restricted Settings)")
+                    Spacer(Modifier.height(14.dp))
+                    Button(onClick = onOpenAccessibility, modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                        Text("1. Open Accessibility Settings", fontSize = 16.sp)
                     }
                     Spacer(Modifier.height(10.dp))
-                    Button(onClick = onOpenAccessibility, modifier = Modifier.fillMaxWidth().height(54.dp)) {
-                        Text("2. Open Accessibility Settings", fontSize = 16.sp)
+                    OutlinedButton(onClick = onOpenAppInfo, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                        Text("2. Open App Info (Allow Restricted)")
                     }
                 }
 
