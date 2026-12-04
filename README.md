@@ -1,6 +1,8 @@
-# Taeb (تائب) — Android Adult-Content Blocker
+# Taeb (تائب) — Android Adult-Content & Ad Blocker
 
-System-wide Android adult-content blocker with on-device DNS filtering, SafeSearch enforcement, accountability-partner PIN lock, and optional Device Owner Strict Mode.
+**Download Website:** https://sam191139.github.io/Taeb/
+
+System-wide Android adult-content and ad blocker with on-device DNS filtering, SafeSearch enforcement, accountability-partner PIN lock, and optional Device Owner Strict Mode.
 
 ---
 
