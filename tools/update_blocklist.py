@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Downloads StevenBlack's porn-only hosts file and unified adware+malware hosts file,
-extracts domains, caps size to keep Android RAM usage low, and writes:
+extracts domains, and writes:
   - app/src/main/assets/blocklist.txt (adult + DoH/DoT & proxy bypass domains)
   - app/src/main/assets/ad_blocklist.txt (adware, tracker & telemetry domains)
 """

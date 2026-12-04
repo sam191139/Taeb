@@ -126,8 +126,8 @@ fun SetupWizard(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text("What Taeb does for you:", fontWeight = FontWeight.Bold, color = Color(0xFF4ADE80), fontSize = 15.sp)
-                        Text("• Blocks 40,000+ adult sites & enables SafeSearch automatically.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
-                        Text("• Blocks 50,000+ ad & tracker domains across your apps.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
+                        Text("• Blocks adult websites system-wide & enables SafeSearch automatically.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
+                        Text("• Blocks ads & trackers across your apps and browsers.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
                         Text("• Locks itself behind a 6-digit PIN that only your friend knows.", color = Color(0xFFE5E7EB), fontSize = 13.sp)
                         Spacer(Modifier.height(4.dp))
                         Text("Before you start:", fontWeight = FontWeight.Bold, color = Color(0xFFFBBF24), fontSize = 14.sp)
