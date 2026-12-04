@@ -96,9 +96,12 @@ class DnsVpnService : VpnService() {
             .addRoute("10.111.0.1", 32)
             .addRoute("fd00:111::1", 128)
             .apply {
-                // Sinkhole well-known public DoH/DoT IPs so browsers cannot bypass via direct IP
+                // Sinkhole well-known public DoH/DoT IPs (IPv4 & IPv6) so browsers cannot bypass via direct IP
                 for (ip in BLACKHOLE_DNS_IPS) {
                     addRoute(ip, 32)
+                }
+                for (ip6 in BLACKHOLE_DNS_IPV6_IPS) {
+                    addRoute(ip6, 128)
                 }
             }
             .setBlocking(true)
@@ -371,6 +374,13 @@ class DnsVpnService : VpnService() {
             "1.1.1.1", "1.0.0.1",
             "9.9.9.9", "149.112.112.112",
             "208.67.222.222", "208.67.220.220"
+        )
+
+        private val BLACKHOLE_DNS_IPV6_IPS = listOf(
+            "2001:4860:4860::8888", "2001:4860:4860::8844",
+            "2606:4700:4700::1111", "2606:4700:4700::1001",
+            "2620:fe::fe", "2620:fe::9",
+            "2620:119:35::35", "2620:119:53::53"
         )
 
         fun start(context: Context) {

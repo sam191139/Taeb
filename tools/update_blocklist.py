@@ -15,7 +15,7 @@ ASSETS_DIR = os.path.join(
 )
 OUTPUT_PATH = os.path.join(ASSETS_DIR, "blocklist.txt")
 AD_OUTPUT_PATH = os.path.join(ASSETS_DIR, "ad_blocklist.txt")
-MAX_ADULT_DOMAINS = 40_000
+MAX_ADULT_DOMAINS = 150_000
 MAX_AD_DOMAINS = 50_000
 STEVENBLACK_URL = "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts"
 STEVENBLACK_ADS_URL = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"

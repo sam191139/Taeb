@@ -40,7 +40,7 @@ object Blocklist {
     }
 
     fun loadSync(context: Context) {
-        val loaded = HashSet<String>(65_536)
+        val loaded = HashSet<String>(131_072)
         loaded.addAll(CRITICAL_BYPASS_DOMAINS)
         loadAssetDomains(context, "blocklist.txt", loaded)
         domains = loaded
