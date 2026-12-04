@@ -23,7 +23,8 @@
       </a>
       <nav class="nav-links">
         <a href="#features">Features</a>
-        <a href="#install">How to Install</a>
+        <a href="#install">Android</a>
+        <a href="#ios">iPhone / iPad</a>
         <a href="https://github.com/sam191139/Taeb" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -32,14 +33,14 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="pill">Android 8.0+ • v1.1.1 • Free &amp; Open Source</div>
+        <div class="pill">Android 8.0+ &amp; iOS 14+ • v1.1.1 • Free &amp; Open Source</div>
         <h1>
-          System-Wide <span>Adult &amp; Ad Blocker</span> for Android
+          System-Wide <span>Adult &amp; Ad Blocker</span>
         </h1>
         <p>
           Taeb protects your phone with on-device DNS filtering, SafeSearch enforcement,
-          in-app ad blocking, and an accountability-partner PIN lock—with zero tracking
-          and no external VPN server.
+          in-app ad blocking, and accountability-partner PIN protection—free for Android
+          and iPhone/iPad.
         </p>
 
         <div class="cta-group">
@@ -50,21 +51,22 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/>
             </svg>
-            Download APK (v1.1.1)
+            Download for Android (v1.1.1)
           </a>
           <a
             class="btn btn-secondary"
-            href="https://github.com/sam191139/Taeb/releases"
-            target="_blank"
-            rel="noopener"
+            href="taeb-ios.mobileconfig"
           >
-            All Releases
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/>
+            </svg>
+            iPhone / iPad (DNS Profile)
           </a>
         </div>
 
         <p class="meta-note">
-          Package: <code>app.taeb.blocker</code> • Requires Android 8.0 (API 26) or higher •
-          <a href="https://github.com/sam191139/Taeb" target="_blank" rel="noopener">View Source on GitHub</a>
+          Android 8.0+ APK (<code>app.taeb.blocker</code>) • iOS 14+ Free DNS Profile •
+          <a href="https://github.com/sam191139/Taeb/releases" target="_blank" rel="noopener">All Releases</a>
         </p>
       </div>
     </section>
@@ -181,6 +183,58 @@
             <u>README on GitHub</u>
           </a>
           for instructions.
+        </div>
+      </div>
+    </section>
+
+    <section id="ios">
+      <div class="container">
+        <h2 class="section-title">iPhone &amp; iPad Setup (Free)</h2>
+        <p class="section-subtitle">
+          No App Store required. Install the DNS profile in Safari and lock adult content with a friend's Screen Time PIN.
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Download the DNS Profile in Safari</h4>
+              <p>
+                Open this page in <strong>Safari</strong> on your iPhone or iPad, tap
+                <strong>iPhone / iPad (DNS Profile)</strong> above, and tap <strong>Allow</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h4>Install the Profile in Settings</h4>
+              <p>
+                Open <strong>Settings → Profile Downloaded</strong> (or
+                <em>General → VPN &amp; Device Management</em>), tap
+                <strong>Taeb DNS Protection</strong>, and tap <strong>Install</strong>.
+                This blocks adult sites, forces SafeSearch, and filters ads across apps.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Lock Protection with Your Friend's PIN (Screen Time)</h4>
+              <p>
+                Open <strong>Settings → Screen Time → Turn On Screen Time</strong>, go to
+                <strong>Content &amp; Privacy Restrictions → Content Restrictions → Web Content → Limit Adult Websites</strong>.
+                Then tap <strong>Lock Screen Time Settings</strong> and let your trusted friend set a secret 4-digit passcode
+                (tap <strong>Skip</strong> if asked to link an Apple ID for recovery).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>iPhone note:</strong> Screen Time's 4-digit passcode is what prevents turning off adult-site blocking without your friend's PIN. The DNS profile adds system-wide ad blocking and extra DNS filtering (though Apple allows removing downloaded profiles unless the device is in Supervised Mode).
         </div>
       </div>
     </section>
